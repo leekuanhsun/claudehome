@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>汽車挑膜工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>汽車挑膜工具</h1>
+    <p class="sub">選車型 → 選顏色 → 選材質，即時預覽並產生摘要</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <fieldset>
+        <legend>1. 車型</legend>
+        <label>品牌
+          <select id="brand"></select>
+        </label>
+        <label>車款
+          <select id="model"></select>
+        </label>
+        <label id="customWrap" class="hidden">自訂車型
+          <input id="customModel" type="text" placeholder="例如：品牌 + 車款 + 年份">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. 顏色</legend>
+        <div id="familyTabs" class="chips"></div>
+        <div id="colorGrid" class="swatches"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. 材質</legend>
+        <div id="materialList" class="materials"></div>
+      </fieldset>
+    </section>
+
+    <section class="panel preview">
+      <div class="stage">
+        <svg id="carSvg" viewBox="0 0 400 190" role="img" aria-label="車輛預覽"></svg>
+      </div>
+      <div class="summary" id="summary"></div>
+      <button id="copyBtn" type="button">複製摘要</button>
+      <p id="copyMsg" class="hint" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    顏色為螢幕近似色，實際效果請以膜商色卡與實車為準。車型資料為起始範例，可於 <code>data/cars.js</code> 補充。
+  </footer>
+
+  <script src="data/colors.js"></script>
+  <script src="data/materials.js"></script>
+  <script src="data/cars.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
