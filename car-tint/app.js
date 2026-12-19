@@ -1,17 +1,18 @@
 (function () {
   "use strict";
 
-  const COLORS = window.TINT_COLORS;
-  const MATERIALS = window.TINT_MATERIALS;
-  const BRANDS = window.CAR_CATALOG;
+  // 資料來源尚未接上資料庫，沒有資料時各清單為空，頁面仍可開啟
+  const COLORS = window.TINT_COLORS || [];
+  const MATERIALS = window.TINT_MATERIALS || [];
+  const BRANDS = window.CAR_CATALOG || [];
   const CUSTOM = "__custom__";
 
   const state = {
     brand: 0,
     model: 0,
     family: "全部",
-    color: COLORS[0].id,
-    material: MATERIALS[0].id
+    color: COLORS[0] ? COLORS[0].id : null,
+    material: MATERIALS[0] ? MATERIALS[0].id : null
   };
 
   const $ = (id) => document.getElementById(id);
@@ -130,7 +131,8 @@
   function fillModels() {
     const sel = $("model");
     sel.innerHTML = "";
-    BRANDS[state.brand].models.forEach((m, i) => {
+    const brandItem = BRANDS[state.brand];
+    (brandItem ? brandItem.models : []).forEach((m, i) => {
       const o = document.createElement("option");
       o.value = i;
       o.textContent = `${m.name}（${m.body}）`;
@@ -246,6 +248,10 @@
     const svg = $("carSvg");
     const col = COLORS.find((c) => c.id === state.color) || COLORS[0];
     const mat = MATERIALS.find((m) => m.id === state.material) || MATERIALS[0];
+    if (!col || !mat) {
+      svg.innerHTML = "";
+      return;
+    }
     const stops = finishStops(mat.id, col.hex)
       .map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`)
       .join("");
@@ -296,6 +302,13 @@
     const { car, color, material } = summaryData();
     const box = $("summary");
     box.innerHTML = "";
+    if (!color || !material) {
+      const p = document.createElement("p");
+      p.className = "hint";
+      p.textContent = "尚未載入顏色或材質資料。";
+      box.appendChild(p);
+      return;
+    }
     const rows = [
       ["車型", car],
       ["顏色", `${color.name}（${color.family}）`],
